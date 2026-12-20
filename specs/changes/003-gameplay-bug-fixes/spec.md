@@ -11,7 +11,7 @@ Game over can run repeatedly and attempts to cancel a timer by a fixed ID. Colli
 - **REQ-01:** when lives run out, end the run once, freeze the score, stop active simulation, and play the final cue once. Keep the existing automatic return for this delivery and schedule it only once.
 - **REQ-02:** remove the exact coin or apple involved and count each pickup once, including when several entities are present.
 - **REQ-03:** keep lives between zero and three and prevent a finished run from becoming active again. Proposed damage rule: lose one life for each continuous contact with a hazard.
-- **Out of scope:** hitbox redesign, difficulty balancing, and retry without reload from [005](005-calidad-de-vida.md).
+- **Out of scope:** hitbox redesign, difficulty balancing, and retry without reload from [005](../005-quality-of-life/spec.md).
 
 ## Acceptance criteria
 

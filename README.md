@@ -26,18 +26,33 @@ Empiezas con tres vidas. Los fantasmas y las cajas te quitan vidas; las manzanas
 | Ruta | Contenido |
 | --- | --- |
 | [`index.html`](index.html) | Pantalla de inicio y canvas del juego. |
-| [`js/`](js/) | Bucle de partida, jugador, entidades y colisiones. |
-| [`styles/`](styles/) | Estilos de la interfaz. |
+| [`src/game/`](src/game/) | Reglas independientes del navegador: tiempo de juego, movimiento, colisiones y canje de monedas. |
+| [`src/browser/`](src/browser/) | Arranque, bucle de partida, Canvas, entrada, audio y estilos. |
 | [`img/`](img/) y [`sound/`](sound/) | Sprites, fondos, música y efectos. |
+| [`tests/`](tests/) | Pruebas unitarias y de extremo a extremo (E2E). |
 | [`specs/`](specs/) | Línea base, arquitectura, propuestas y roadmap. |
 
 ### Desarrollo y roadmap
 
-El proyecto sigue un flujo de **desarrollo guiado por especificaciones (SDD)**: primero se define qué debe cambiar y cómo comprobarlo; después se implementa y valida.
+El proyecto sigue un flujo de **desarrollo guiado por especificaciones (SDD)**: primero se define qué debe cambiar y cómo comprobarlo; después se implementa y valida. La [constitución](specs/constitution.md) recoge los principios del proyecto.
 
-El [roadmap](specs/roadmap.md) empieza con un refactor del núcleo y un rediseño de la interfaz, los sprites, las animaciones y el sonido. Después propone corregir errores de partida, mejorar los controles, incorporar pausa, reintento y control de audio, y optimizar el rendimiento a partir de mediciones.
+Aplicamos **KISS** para elegir la solución más simple que cumpla la spec y **TDD** para desarrollar comportamientos y correcciones con pruebas primero.
 
-Para proponer un cambio, consulta la [guía SDD](specs/README.md) y usa la [plantilla de especificación](specs/template.md). La [línea base del producto](specs/product.md) y el [mapa de arquitectura](specs/architecture.md) describen el estado actual. No hay pruebas automatizadas configuradas; cada especificación indica cómo verificar su cambio.
+El [roadmap](specs/roadmap.md) establece la estructura y las pruebas como base para el refactor del núcleo y el rediseño de la interfaz, los sprites, las animaciones y el sonido. Después propone corregir errores de partida, mejorar los controles, incorporar pausa, reintento y control de audio, y optimizar el rendimiento a partir de mediciones.
+
+Para proponer un cambio, consulta la [guía SDD](specs/README.md) y usa la [plantilla de especificación](specs/template.md). La [línea base del producto](specs/product.md) y el [mapa de arquitectura](specs/architecture.md) describen el estado actual.
+
+### Ejecutar las pruebas
+
+Con Node.js 22 o superior:
+
+```sh
+npm ci
+npx playwright install chromium
+npm test
+```
+
+Usa `npm run test:unit` para las reglas y `npm run test:e2e` para las pruebas de navegador.
 
 ### Créditos
 
@@ -67,18 +82,33 @@ You start with three lives. Ghosts and boxes cost you lives, and apples can end 
 | Path | Contents |
 | --- | --- |
 | [`index.html`](index.html) | Start screen and game canvas. |
-| [`js/`](js/) | Game loop, player, entities, and collisions. |
-| [`styles/`](styles/) | Interface styles. |
+| [`src/game/`](src/game/) | Browser-independent timing, movement, collision, and coin redemption rules. |
+| [`src/browser/`](src/browser/) | Startup, game loop, Canvas, input, audio, and interface styles. |
 | [`img/`](img/) and [`sound/`](sound/) | Sprites, backgrounds, music, and sound effects. |
+| [`tests/`](tests/) | Unit and end-to-end (E2E) tests. |
 | [`specs/`](specs/) | Product baseline, architecture, proposals, and roadmap. |
 
 ### Development and roadmap
 
-The project follows **Specification-Driven Development (SDD)**: define what should change and how to verify it, then implement and validate it.
+The project follows **Specification-Driven Development (SDD)**: define what should change and how to verify it, then implement and validate it. The [constitution](specs/constitution.md) describes the project's working principles.
 
-The [roadmap](specs/roadmap.md) starts with a core refactor and an overhaul of the UI, sprites, animations, and sound. Later proposals cover gameplay bug fixes, improved controls, pause and retry, audio controls, and profiling-driven performance improvements.
+We follow **KISS** by choosing the simplest solution that meets the spec, and **TDD** by writing tests before implementing behavior changes or bug fixes.
 
-To propose a change, see the [SDD guide](specs/README.md) and use the [specification template](specs/template.md). The [product baseline](specs/product.md) and [architecture map](specs/architecture.md) describe the current project. There is no automated test suite; each specification describes how to verify its change.
+The [roadmap](specs/roadmap.md) establishes the project layout and tests as the foundation for a core refactor and an overhaul of the UI, sprites, animations, and sound. Later proposals cover gameplay bug fixes, improved controls, pause and retry, audio controls, and profiling-driven performance improvements.
+
+To propose a change, see the [SDD guide](specs/README.md) and use the [specification template](specs/template.md). The [product baseline](specs/product.md) and [architecture map](specs/architecture.md) describe the current project.
+
+### Run the tests
+
+With Node.js 22 or later:
+
+```sh
+npm ci
+npx playwright install chromium
+npm test
+```
+
+Use `npm run test:unit` for game rules or `npm run test:e2e` for browser tests.
 
 ### Credits
 

@@ -10,7 +10,7 @@ The game has no pause or audio controls, and game over schedules a page reload. 
 
 - **REQ-01:** offer pause and resume. Score, entities, and spawning do not advance while paused.
 - **REQ-02:** offer **Retry** on the results screen in place of the scheduled reload. Each attempt starts with three lives, zero score, zero coins, and no carried-over entities, key states, or events.
-- **REQ-03:** offer a keyboard-accessible mute control for music and effects. Retain the setting between runs within the session. Music and sound effect design belongs to [002](002-re-style.md).
+- **REQ-03:** offer a keyboard-accessible mute control for music and effects. Retain the setting between runs within the session. Music and sound effect design belongs to [002](../002-visual-and-audio-restyle/spec.md).
 - **Out of scope:** high-score tracking, persistence across visits, and new game modes.
 
 ## Acceptance criteria
@@ -21,7 +21,7 @@ The game has no pause or audio controls, and game over schedules a page reload. 
 
 ## Tasks and verification
 
-Integrate interface actions with the lifecycle fixed by [003](003-bugs-de-partida.md). Use keyboard and mouse to check start, pause, game over, and retry. Verify audio in each state.
+Integrate interface actions with the lifecycle fixed by [003](../003-gameplay-bug-fixes/spec.md). Use keyboard and mouse to check start, pause, game over, and retry. Verify audio in each state.
 
 **Open decisions:** pause shortcut and whether switching tabs pauses the run or only clears input.
 
