@@ -44,15 +44,20 @@ Para proponer un cambio, consulta la [guía SDD](specs/README.md) y usa la [plan
 
 ### Ejecutar las pruebas
 
-Con Node.js 22 o superior:
+Usa Node.js 22.13+ (rama 22) o Node.js 24+, y la versión de [pnpm](https://pnpm.io/installation) fijada en `package.json`.
 
 ```sh
-npm ci
-npx playwright install chromium
-npm test
+pnpm install --frozen-lockfile
+pnpm exec playwright install chromium
+pnpm run lint
+pnpm test
 ```
 
-Usa `npm run test:unit` para las reglas y `npm run test:e2e` para las pruebas de navegador.
+Usa `pnpm run test:unit` para las reglas y `pnpm run test:e2e` para las pruebas de navegador.
+
+### Despliegue
+
+El [workflow de GitHub Actions](.github/workflows/pages.yml) comprueba los pull requests a `main` y despliega en GitHub Pages solo después de que pasen el lint y las pruebas de un push a `main`. En **Settings → Pages → Source** debe estar seleccionado **GitHub Actions** para evitar que la publicación directa desde la rama se salte las comprobaciones.
 
 ### Créditos
 
@@ -100,15 +105,20 @@ To propose a change, see the [SDD guide](specs/README.md) and use the [specifica
 
 ### Run the tests
 
-With Node.js 22 or later:
+Use Node.js 22.13+ (on the 22 release line) or Node.js 24+, and the [pnpm](https://pnpm.io/installation) version pinned in `package.json`.
 
 ```sh
-npm ci
-npx playwright install chromium
-npm test
+pnpm install --frozen-lockfile
+pnpm exec playwright install chromium
+pnpm run lint
+pnpm test
 ```
 
-Use `npm run test:unit` for game rules or `npm run test:e2e` for browser tests.
+Use `pnpm run test:unit` for game rules or `pnpm run test:e2e` for browser tests.
+
+### Deployment
+
+The [GitHub Actions workflow](.github/workflows/pages.yml) checks pull requests to `main` and deploys to GitHub Pages only after lint and tests pass on a push to `main`. Set **Settings → Pages → Source** to **GitHub Actions** so publishing directly from the branch cannot bypass the checks.
 
 ### Credits
 

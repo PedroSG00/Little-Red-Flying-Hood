@@ -2,7 +2,6 @@ class Background {
     constructor(ctx, canvasSize, velocity) {
         this.ctx = ctx;
         this.canvasSize = canvasSize
-        this.isAlive = true
         this.image = new Image();
         this.image.src = './img/Flat Night 2 BG.png'
         this.dimensions = {
@@ -26,7 +25,7 @@ class Background {
         this.ctx.drawImage(this.image, this.dimensions.position.x + this.dimensions.size.w,
             this.dimensions.position.y, this.dimensions.size.w, this.dimensions.size.h);
 
-        if (this.isAlive = true) { this.move() }
+        this.move()
 
     }
 
