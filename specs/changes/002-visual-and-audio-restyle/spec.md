@@ -12,7 +12,7 @@ The menu uses rigid dimensions, and the HUD and final score are drawn at fixed p
 - **REQ-02:** keep the interface readable and free of overlap in large and narrow windows, with visible keyboard focus and a readable fallback font.
 - **REQ-03:** refresh the player, ghost, coin, and apple sprites and the visual treatment of the boxes. Review sprite silhouettes, contrast against the background, and existing animation frames so the player can distinguish hazards from collectible coins and recognize movement and death states. Align artwork with existing collision bounds without changing collision geometry.
 - **REQ-04:** improve the background music and review or replace effects for coin pickup, damage, life recovery, and game over. Balance their relative levels so the cues remain distinguishable over the music and avoid abrupt volume jumps.
-- **Out of scope:** new game rules, hitbox changes, mid-run playfield resizing, touch controls, and the new pause, retry, and mute controls in [005](005-calidad-de-vida.md). Repeated event playback caused by lifecycle or collision bugs belongs to [003](003-bugs-de-partida.md).
+- **Out of scope:** new game rules, hitbox changes, mid-run playfield resizing, touch controls, and the new pause, retry, and mute controls in [005](../005-quality-of-life/spec.md). Repeated event playback caused by lifecycle or collision bugs belongs to [003](../003-gameplay-bug-fixes/spec.md).
 
 ## Acceptance criteria
 

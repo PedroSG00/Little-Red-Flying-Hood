@@ -38,17 +38,18 @@ Include at least one scenario for each requirement and cover relevant edge cases
 
 ## Technical proposal
 
-Describe the affected components and proposed approach. Separate confirmed decisions from open options.
+Describe the simplest approach that meets the criteria. Justify any new abstraction or dependency, and separate confirmed decisions from open options.
 
 ## Tasks
 
-- [ ] [Implementation task linked to one or more requirements]
-- [ ] [Acceptance checks]
+- [ ] [First failing test for new behavior or a fix, or characterization test for a refactor]
+- [ ] [Smallest implementation linked to the requirements, then cleanup with tests passing]
+- [ ] [Acceptance checks and full test suites]
 - [ ] [Reference documentation to update]
 
 ## Verification
 
-List automated checks or repeatable manual steps, including expected results.
+List automated checks or repeatable manual steps, including expected results. State which test demonstrates the initial failure, which tests preserve existing behavior, and which checks need to be manual, as applicable.
 
 ## Risks and open decisions
 
@@ -58,6 +59,7 @@ List automated checks or repeatable manual steps, including expected results.
 
 - **Files changed:** [Paths]
 - **Acceptance criteria checked:** [IDs and results]
+- **TDD evidence:** [Initial failure and passing rerun, or baseline characterization result when applicable]
 - **Verification performed:** [Commands or steps actually run]
 - **Deviations:** [None, or describe them]
 - **Final status:** [Implemented / Validated / Withdrawn]

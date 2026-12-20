@@ -140,18 +140,15 @@ class Player {
     }
 
     move() {
-        if (this.cardPlayer.pos.y < this.cardPlayer.initPos.y) {
-            this.cardPlayer.pos.y += this.playerSpeed.y
-            this.playerSpeed.y += this.playerPhysics.gravity
-        } else {
-            this.cardPlayer.pos.y = this.cardPlayer.initPos.y
-        }
-
-        if (this.cardPlayer.pos.y <= this.topAndFloor.top) {
-            this.cardPlayer.pos.y = this.topAndFloor.top
-            this.cardPlayer.pos.y += 1
-            this.playerSpeed.y += 1
-        }
+        const { y, speed } = stepVerticalMotion(
+            this.cardPlayer.pos.y,
+            this.playerSpeed.y,
+            this.playerPhysics.gravity,
+            this.topAndFloor.top,
+            this.cardPlayer.initPos.y
+        )
+        this.cardPlayer.pos.y = y
+        this.playerSpeed.y = speed
     }
 
     moveAnimation(timer) {

@@ -141,52 +141,15 @@ const app = {
         this.obstacles = []
     },
     start() {
-
-
-
         this.reset()
         setInterval(() => {
-            this.timer++
+            const { timing, spawns } = stepTiming(this)
+            Object.assign(this, timing)
 
-            let accObstacle = 175
-            let accBoxes = 553
-
-            if (this.timer % 10 === 0) {
-                this.score++
-            }
-
-            if (this.distance === 1) {
-                this.distance = 0
-                this.velocity += 0.2
-                accBoxes -= 0.2
-                accObstacle -= 0.2
-                console.log(accBoxes)
-            }
-
-            if (this.timer % 175 === 0) {
-                this.distance++
-
-            }
-
-
-            if (this.timer % accObstacle === 0) {
-                this.drawObstacle()
-            }
-
-            if (this.timer % accBoxes === 0) {
-
-                this.drawBoxes()
-
-            }
-
-            if (this.timer % 324 === 0) {
-                this.drawCoins()
-            }
-
-            if (this.timer % 463 === 0) {
-                this.drawPowerDown()
-            }
-
+            if (spawns.ghost) this.drawObstacle()
+            if (spawns.box) this.drawBoxes()
+            if (spawns.coin) this.drawCoins()
+            if (spawns.apple) this.drawPowerDown()
 
             this.clearObstacles()
             this.clearAll()
@@ -253,11 +216,7 @@ const app = {
 
     obstacleColissions() {
         this.obstacles.some((element, obstacleID) => {
-            if (this.canColission && element.dimensions.pos.x < this.player.cardPlayer.pos.x + this.player.cardPlayer.size.w &&
-                element.dimensions.pos.x + element.dimensions.size.w > this.player.cardPlayer.pos.x &&
-                element.dimensions.pos.y < this.player.cardPlayer.pos.y + this.player.cardPlayer.size.h &&
-                element.dimensions.size.h + element.dimensions.pos.y > this.player.cardPlayer.pos.y
-            ) {
+            if (this.canColission && overlaps(element.dimensions, this.player.cardPlayer)) {
                 if (this.lastObstacle !== obstacleID) {
 
                     console.log('---- VIDAS ----', this.lifes)
@@ -286,10 +245,7 @@ const app = {
     coinColissions() {
 
         this.coins.forEach((element, index) => {
-            if (element.dimensions.pos.x < this.player.cardPlayer.pos.x + this.player.cardPlayer.size.w &&
-                element.dimensions.pos.x + element.dimensions.size.w > this.player.cardPlayer.pos.x &&
-                element.dimensions.pos.y < this.player.cardPlayer.pos.y + this.player.cardPlayer.size.h &&
-                element.dimensions.size.h + element.dimensions.pos.y > this.player.cardPlayer.pos.y) {
+            if (overlaps(element.dimensions, this.player.cardPlayer)) {
                 this.coins.splice(element[index], 1)
                 this.coinsCounter++
                 let coinsSound = new Audio('./sound/coin.mp3')
@@ -301,10 +257,7 @@ const app = {
 
             this.coins.forEach((element, index) => {
                 this.obstacles.forEach(eachObstacle => {
-                    if (element.dimensions.pos.x < eachObstacle.dimensions.pos.x + eachObstacle.dimensions.size.w &&
-                        element.dimensions.pos.x + element.dimensions.size.w > eachObstacle.dimensions.pos.x &&
-                        element.dimensions.pos.y < eachObstacle.dimensions.pos.y + eachObstacle.dimensions.size.h &&
-                        element.dimensions.size.h + element.dimensions.pos.y > eachObstacle.dimensions.pos.y) {
+                    if (overlaps(element.dimensions, eachObstacle.dimensions)) {
                         console.log('Estoy pasando')
                         this.coins.splice(element[index], 1)
                     }
@@ -316,10 +269,7 @@ const app = {
     powerDownColissions() {
 
         this.powerDown.forEach((element, index) => {
-            if (element.dimensions.pos.x < this.player.cardPlayer.pos.x + this.player.cardPlayer.size.w &&
-                element.dimensions.pos.x + element.dimensions.size.w > this.player.cardPlayer.pos.x &&
-                element.dimensions.pos.y < this.player.cardPlayer.pos.y + this.player.cardPlayer.size.h &&
-                element.dimensions.size.h + element.dimensions.pos.y > this.player.cardPlayer.pos.y) {
+            if (overlaps(element.dimensions, this.player.cardPlayer)) {
                 this.powerDown.splice(element[index], 1)
                 this.lifes = 0
                 let powerDownSound = new Audio('./sound/hurt.wav')
@@ -333,11 +283,7 @@ const app = {
 
     boxColissions() {
         this.boxes.forEach((element, index) => {
-            if (element.dimensions.pos.x < this.player.cardPlayer.pos.x + this.player.cardPlayer.size.w &&
-                element.dimensions.pos.x + element.dimensions.size.w > this.player.cardPlayer.pos.x &&
-                element.dimensions.pos.y < this.player.cardPlayer.pos.y + this.player.cardPlayer.size.h &&
-                element.dimensions.size.h + element.dimensions.pos.y > this.player.cardPlayer.pos.y
-            ) {
+            if (overlaps(element.dimensions, this.player.cardPlayer)) {
 
 
                 // console.log('holiwis')
@@ -361,9 +307,10 @@ const app = {
     },
 
     coinsToLifeConverter() {
-        if (this.lifes < 3 && this.coinsCounter >= 3) {
-            this.coinsCounter = 0
-            this.lifes++
+        const redemption = redeemLife(this.lifes, this.coinsCounter)
+        if (redemption) {
+            this.coinsCounter = redemption.coins
+            this.lifes = redemption.lives
             let lifesSound = new Audio('./sound/magic.mp3')
             lifesSound.play()
         }

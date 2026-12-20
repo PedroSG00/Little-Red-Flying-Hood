@@ -23,7 +23,7 @@ Timing, scoring, collision, and game-over details describe the current implement
 
 - Static browser game with an HTML interface, CSS styles, and Canvas 2D rendering.
 - Plain JavaScript loaded as classic scripts from `index.html`.
-- No package manifest, declared package dependencies, build system, or automated tests.
+- No production package dependencies or build system. Node and Playwright are used for development tests only.
 - Graphics and audio are local. The stylesheet imports the Griffy font from Google Fonts.
 
 ## Undefined product requirements

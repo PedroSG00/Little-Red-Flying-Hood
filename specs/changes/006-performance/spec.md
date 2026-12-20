@@ -8,7 +8,7 @@ The HUD creates new images every time it draws, and the coin–ghost check repea
 
 ## Scope and requirements
 
-- **REQ-01:** capture an initial profile during [001](001-refactor.md) and a comparable baseline immediately before optimization. Record median and 95th-percentile frame times, allocations attributable to the HUD, and the number of coin–ghost checks.
+- **REQ-01:** capture an initial profile during [001](../001-core-refactor/spec.md) and a comparable baseline immediately before optimization. Record median and 95th-percentile frame times, allocations attributable to the HUD, and the number of coin–ghost checks.
 - **REQ-02:** reuse HUD images across frames and avoid checking the same coin–ghost pair more than once per tick.
 - **REQ-03:** preserve scoring, movement, collisions, and game states for the same inputs and spawns. Consider changing the loop scheduler only if measurements justify it and simulation parity can be verified.
 
