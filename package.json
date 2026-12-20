@@ -9,13 +9,14 @@
   "scripts": {
     "lint": "eslint . --max-warnings 0",
     "test": "pnpm run test:unit && pnpm run test:e2e",
-    "test:unit": "node --test \"tests/unit/*.test.js\"",
+    "test:unit": "vitest run",
     "test:e2e": "playwright test"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.66.1",
     "eslint": "10.17.0",
-    "globals": "17.15.0"
+    "globals": "17.15.0",
+    "vitest": "5.1.2"
   }
 }

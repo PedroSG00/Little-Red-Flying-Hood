@@ -53,7 +53,7 @@ pnpm run lint
 pnpm test
 ```
 
-Usa `pnpm run test:unit` para las reglas y `pnpm run test:e2e` para las pruebas de navegador.
+Usa `pnpm run test:unit` para las pruebas de reglas con Vitest y `pnpm run test:e2e` para las pruebas de navegador con Playwright.
 
 ### Despliegue
 
@@ -114,7 +114,7 @@ pnpm run lint
 pnpm test
 ```
 
-Use `pnpm run test:unit` for game rules or `pnpm run test:e2e` for browser tests.
+Use `pnpm run test:unit` for game rule tests with Vitest or `pnpm run test:e2e` for browser tests with Playwright.
 
 ### Deployment
 

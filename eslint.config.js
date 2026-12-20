@@ -19,8 +19,20 @@ module.exports = [
         rules: { 'no-unused-vars': ['error', { vars: 'local' }] },
     },
     {
-        files: ['src/game/rules.js'],
+        files: ['src/game/rules.js', 'src/game/simulation.js'],
         languageOptions: { globals: { module: 'readonly' } },
+    },
+    {
+        files: ['src/game/simulation.js'],
+        languageOptions: {
+            globals: {
+                require: 'readonly',
+                overlaps: 'readonly',
+                redeemLife: 'readonly',
+                stepTiming: 'readonly',
+                stepVerticalMotion: 'readonly',
+            },
+        },
     },
     {
         files: ['src/browser/**/*.js'],
@@ -30,21 +42,12 @@ module.exports = [
         files: ['src/browser/app.js'],
         languageOptions: {
             globals: {
-                Background: 'readonly',
-                Boxes: 'readonly',
-                Coins: 'readonly',
-                Obstacles: 'readonly',
-                Player: 'readonly',
-                PowerDown: 'readonly',
-                overlaps: 'readonly',
-                redeemLife: 'readonly',
-                stepTiming: 'readonly',
+                createRun: 'readonly',
+                applyInput: 'readonly',
+                stepRun: 'readonly',
+                createRenderer: 'readonly',
             },
         },
-    },
-    {
-        files: ['src/browser/entities/player.js'],
-        languageOptions: { globals: { stepVerticalMotion: 'readonly' } },
     },
     {
         files: ['src/browser/main.js'],

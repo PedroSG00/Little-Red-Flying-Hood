@@ -1,11 +1,13 @@
-const { test } = require('node:test')
-const assert = require('node:assert/strict')
+import assert from 'node:assert/strict'
+import { test } from 'vitest'
+import rules from '../../src/game/rules.js'
+
 const {
     stepTiming,
     stepVerticalMotion,
     overlaps,
     redeemLife,
-} = require('../../src/game/rules')
+} = rules
 
 test('the first 1,200 ticks preserve spawn cadence, scoring, and speed changes', () => {
     let timing = { timer: 0, score: 0, distance: 0, velocity: 2 }

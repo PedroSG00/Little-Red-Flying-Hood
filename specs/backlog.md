@@ -4,14 +4,14 @@
 
 | ID | Priority | Observation | References |
 | --- | --- | --- | --- |
-| OBS-01 | High | The loop calls `setInterval` without retaining the handle. `gameOver()` calls `clearInterval(1)` and can run on multiple ticks while lives are zero. Define and verify the end-of-run behavior, audio, and reload. | `src/browser/app.js`: `start()`, `gameOver()` |
-| OBS-02 | High | Coin and `PowerDown` collision handlers call `splice(element[index], 1)` even though `element` is an entity. This can remove the wrong entry. The handlers also mutate collections while iterating over them. | `src/browser/app.js`: `coinColissions()`, `powerDownColissions()` |
-| OBS-03 | Medium | Keyboard listeners compare `pressed` with `=== true` or `=== false` instead of updating it. Actions run directly on `keydown`; decide between discrete impulses and sustained input. | `src/browser/entities/player.js`: `setListeners()` |
-| OBS-04 | Medium | The game reads canvas dimensions at startup and does not handle later window resizing or orientation changes. Define the desired behavior separately. | `src/browser/app.js`: `setDimensions()` |
-| OBS-05 | Medium | The player sprite is drawn at 100×100 while its declared hitbox is 50×50. Agree on the intended collision area. | `src/browser/entities/player.js`: `cardPlayer`, `drawPlayer()` |
-| OBS-06 | Low | The HUD creates life and coin images on every draw. Review asset loading and rendering costs. | `src/browser/app.js`: `drawLifes()`, `drawCoinsCounter()` |
-| OBS-07 | High | Multiple hits can reduce lives below zero, but game over checks only for zero. Coin conversion also runs before the check and can restore a life on the same tick. | `src/browser/app.js`: `start()`, `obstacleColissions()`, `boxColissions()`, `coinsToLifeConverter()` |
-| OBS-08 | Medium | The full coin–ghost check runs inside another coin iteration, potentially repeating the same checks within a tick. | `src/browser/app.js`: `coinColissions()` |
+| OBS-01 | High | The loop calls `setInterval` without retaining the handle. `gameOver()` calls `clearInterval(1)` and can run on multiple ticks while lives are zero. Define and verify the end-of-run behavior, audio, and reload. | `src/browser/app.js`: `init()`, `gameOver()` |
+| OBS-02 | High | Coin and apple collisions remove the first entry even when another entity was hit. The handlers also mutate collections while iterating over them. | `src/game/simulation.js`: `checkContacts()` |
+| OBS-03 | Medium | Space and Down Arrow apply one impulse per `keydown`, including repeated events. Decide between discrete impulses and sustained input. | `src/browser/app.js`: `init()`; `src/game/simulation.js`: `applyInput()` |
+| OBS-04 | Medium | The game reads canvas dimensions at startup and does not handle later window resizing or orientation changes. Define the desired behavior separately. | `src/browser/app.js`: `init()` |
+| OBS-05 | Medium | The player sprite is drawn at 100×100 while its declared hitbox is 50×50. Agree on the intended collision area. | `src/game/simulation.js`: `createRun()`; `src/browser/renderer.js`: `drawPlayer()` |
+| OBS-06 | Low | The HUD creates life and coin images on every draw. Review asset loading and rendering costs. | `src/browser/renderer.js`: `drawHud()` |
+| OBS-07 | High | Multiple hits can reduce lives below zero, but game over checks only for zero. Coin conversion also runs before the check and can restore a life on the same tick. | `src/game/simulation.js`: `stepRun()`, `checkContacts()` |
+| OBS-08 | Medium | The full coin–ghost check runs inside another coin iteration, potentially repeating the same checks within a tick. | `src/game/simulation.js`: `checkContacts()` |
 
 ## Roadmap coverage
 

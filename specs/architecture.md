@@ -1,6 +1,6 @@
 # Current architecture
 
-**Status:** Current structure after the [project foundation](changes/007-project-foundation/spec.md).
+**Status:** Current structure after the [core refactor](changes/001-core-refactor/spec.md).
 
 ## Repository map
 
@@ -8,18 +8,19 @@
 | --- | --- |
 | `index.html` | Start screen, canvas, and script loading order. |
 | `src/game/rules.js` | Browser-independent tick, vertical movement, hitbox, and redemption rules. |
+| `src/game/simulation.js` | Plain run state, input actions, tick order, spawns, contacts, display frames, and ordered game effects. |
 | `src/browser/main.js` | Connects the start button to `app.init()`. |
-| `src/browser/app.js` | Global `app`: timer, run state, spawning, collision effects, HUD, and game over. |
-| `src/browser/entities/` | Player, background, ghosts, boxes, coins, and apples. Existing classes still combine some state and drawing. |
+| `src/browser/app.js` | Sets up the canvas, handles keyboard events and scheduling, and dispatches audio and game-over effects. |
+| `src/browser/renderer.js` | Draws the background, HUD, player, entities, and game-over text without changing run state. |
 | `src/browser/styles.css` | Start screen styling, font, background, and visibility classes. |
 | `img/`, `sound/` | Sprites, backgrounds, icons, music, and sound effects. |
-| `tests/unit/`, `tests/e2e/` | Node unit tests and Chromium tests through the public entry point. |
+| `tests/unit/`, `tests/e2e/` | Vitest rule tests in Node and Playwright Chromium tests through the public entry point. |
 
 ## Runtime
 
-`index.html` loads classic scripts in explicit order: rules, entity classes, app, then startup. `app.js` instantiates the classes; `main.js` wires up the start button. Production does not need a package loader or bundler. Node tests use the same exported rules that the game uses.
+`index.html` loads classic scripts in explicit order: rules, simulation, renderer, app, then startup. Production does not need a package loader or bundler. Node tests use the same rules and simulation entry points as the browser.
 
-On start, the canvas takes the window dimensions. `app.start()` runs the loop via `setInterval`; each tick updates entities, checks collisions, and draws the state. Entities receive the canvas context, dimensions, and speed.
+On start, the canvas takes the window dimensions. Browser key events apply discrete actions to the run between ticks. The `setInterval` loop passes the run and its random source to `stepRun`, plays contact and redemption cues, draws the frame, and then handles game over if requested. The simulation stores the display values the renderer should show before advancing the background and animation values for the next tick.
 
 ## Constraints for changes
 

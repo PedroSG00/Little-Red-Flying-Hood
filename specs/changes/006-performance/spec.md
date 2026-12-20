@@ -24,4 +24,4 @@ Profile startup and active play separately. Prioritize measured redundant work, 
 
 **Open decision:** agree on the regression tolerance and 95th-percentile improvement target after measuring baseline variance and before optimizing.
 
-**Result:** Pending implementation and verification.
+**Result:** The [initial reference captured during 001](../001-core-refactor/spec.md#initial-performance-reference-for-006) is available. The fresh pre-optimization baseline and optimization results are pending.

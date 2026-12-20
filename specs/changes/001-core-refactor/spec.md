@@ -1,6 +1,6 @@
 # 001 · Core game refactor
 
-**Status:** Proposed · **Baseline:** `0f734a8` · **Related:** [Roadmap](../../roadmap.md), [architecture](../../architecture.md) · **Builds on:** [007](../007-project-foundation/spec.md)
+**Status:** Validated · **Baseline:** `0f734a8` · **Related:** [Plan](plan.md), [tasks](tasks.md), [roadmap](../../roadmap.md), [architecture](../../architecture.md) · **Builds on:** [007](../007-project-foundation/spec.md)
 
 ## Problem and goal
 
@@ -64,4 +64,36 @@ The following details come from source review. Capture their observable behavior
 
 ## Result
 
-Pending baseline capture, implementation, and verification.
+### Baseline and acceptance evidence
+
+The historical revision `0f734a8` was opened directly from a detached checkout. Before production edits, the current tree (`051b273` plus the Vitest migration) passed six rule tests and two browser tests. Controlled captures used Chromium `161.0.8219.4`, viewport `1280 × 720`, and a fresh page for each case.
+
+| Criterion | Observed result |
+|---|---|
+| AC-01 | The Node suite loaded the simulation without browser objects. A 650-tick Chromium comparison found identical states with zero draws, one draw per tick, and alternating skipped and double draws. Individual draw calls left the state unchanged. |
+| AC-02 | The direct-open game showed the menu, canvas, and HUD; keyboard controls and background music worked in headed Chromium. All 20 baseline keyboard snapshots matched position, vertical velocity, and visible player frames. The sequence used Space down before tick 1 and up before 2; Down Arrow down before 4 and up before 5; Space down and repeat before 8, repeat before 9, and up before 10. |
+| AC-03 | All 1,200 pacing snapshots matched, including every spawn, first-tick position, and speed change. Random values were fixed at zero; player `x` was set to `−1000` to prevent contacts. Tick 0 started at three lives, zero coins, score zero, player `y = 570` and vertical velocity `6`; tick 1,200 ended at score 120. Ghost, coin, apple, and box first appeared at ticks 175, 324, 463, and 553; speed changed at ticks 176, 351, 526, 701, 876, and 1051. |
+| AC-04 | Contacts used one entity at `x = 320`, `y = 570` immediately before tick 1. Ghost and box each left the entity in play and reduced lives from 3 to 2 with the hurt cue. A coin was removed and raised the counter to 1 with the coin cue. Starting at two lives and two coins, a pickup removed the coin, restored the third life, cleared the counter, and played the coin and redemption cues in order. |
+| AC-05 | Visible background offsets on ticks 640–642 were `−1278`, `−1280`, and `−2`; standing and flight frames matched the baseline snapshots. An isolated apple with no redeemable coins removed the apple, set lives to zero, played the hurt cue, paused the music, and requested game over on tick 1. The delayed score and game-over text then appeared, and the menu returned via reload in headed Chromium. The score continues changing before the delayed presentation, as it did in the baseline. |
+
+### Initial performance reference for 006
+
+Measured the historical baseline in headless Chromium `161.0.8219.4` on Windows 11 Pro (Intel Core i9-9900K) at `1280 × 720`. There were no keyboard inputs and spawn random values were zero. Each pass used a fresh page, a 60-tick warm-up (about one second), and 300 measured ticks (about five seconds) with the real `1000 / 60` ms interval. The crowded scenario seeded six ghosts and six coins after startup, each at `x = 1150 + 35 × index`, with ghost `y = 100` and coin `y = 310`. Audio was stubbed and the external font request was blocked.
+
+Frame interval measures the time between game callbacks; callback work measures synchronous update and drawing, including instrumentation. Neither measures compositor presentation. HUD allocations count image instances created in HUD drawing; coin–ghost checks count pair visits during the collision pass.
+
+| Scenario | Pass | Frame interval median / p95 (ms) | Callback work median / p95 (ms) | HUD images | Coin–ghost checks |
+|---|---:|---:|---:|---:|---:|
+| Normal | 1 | 16.0 / 18.0 | 0.7 / 2.9 | 600 | 48 |
+| Normal | 2 | 16.0 / 18.2 | 0.7 / 3.2 | 600 | 48 |
+| Normal | 3 | 16.0 / 17.7 | 0.7 / 2.0 | 600 | 48 |
+| Crowded | 1 | 16.0 / 17.7 | 0.8 / 2.6 | 600 | 75,402 |
+| Crowded | 2 | 16.1 / 17.3 | 0.7 / 1.5 | 600 | 75,402 |
+| Crowded | 3 | 16.0 / 17.6 | 0.6 / 1.4 | 600 | 75,402 |
+
+### Verification and deviations
+
+- **Red–Green–Refactor:** the new headless suite failed before implementation because `src/game/simulation.js` did not exist. All nine unit cases passed once the simulation was extracted; the combined suite stayed green after browser integration and cleanup.
+- **Checks performed:** `pnpm test` (9 unit, 4 browser), `pnpm run lint`, `git diff --check`, the historical snapshot comparison, and a headed Chromium smoke run against both revisions. The smoke run confirmed media playback events for music, hurt, and game over.
+- **Implementation detail:** `app.js` maps keyboard events directly to simulation actions. It did not need a separate input module. Entity rendering now lives in `renderer.js`.
+- **Pre-existing defects:** multi-contact removal and the repeated game-over scheduling/score behavior remain tracked in [003](../003-gameplay-bug-fixes/spec.md).
